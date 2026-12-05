@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/cpif
+ccflags-y += -I$(srctree)/drivers/iommu/samsung
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/vts
+ccflags-y += -I$(srctree)/sound/soc/codecs/tfa986x
+
+obj-$(CONFIG_SND_SOC_SAMSUNG_ABOX) += snd-soc-samsung-abox.o
+snd-soc-samsung-abox-y += abox.o
+snd-soc-samsung-abox-$(CONFIG_SND_SOC_SAMSUNG_ABOX) += \
+	abox_dbg.o \
+	abox_dump.o \
+	abox_log.o \
+	abox_util.o \
+	abox_core.o \
+	abox_rdma.o \
+	abox_wdma.o \
+	abox_if.o \
+	abox_effect.o \
+	abox_vss.o \
+	abox_failsafe.o \
+	abox_vdma.o \
+	abox_msg.o \
+	abox_ipc.o \
+	abox_qos.o \
+	abox_ion.o \
+	abox_tplg.o \
+	abox_dma.o \
+	abox_shm.o \
+	abox_proc.o \
+	abox_oem.o \
+	abox_memlog.o \
+	abox_soc.o \
+	abox_cmpnt.o
+snd-soc-samsung-abox-$(CONFIG_SND_SOC_SAMSUNG_ABOX_V4_04) += abox_soc_404.o
+snd-soc-samsung-abox-$(CONFIG_SND_SOC_SAMSUNG_ABOX_V7) += abox_soc_7.o
+snd-soc-samsung-abox-$(CONFIG_SND_SOC_SAMSUNG_ABOX_V7_2) += abox_soc_72.o
+snd-soc-samsung-abox-$(CONFIG_SND_SOC_SAMSUNG_ABOX_V7_21) += abox_soc_721.o
+snd-soc-samsung-abox-$(CONFIG_SND_SOC_SAMSUNG_ABOX_UDMA) += abox_udma.o
+snd-soc-samsung-abox-$(CONFIG_SND_SOC_SAMSUNG_ABOX_PCIE) += abox_pci.o
+snd-soc-samsung-abox-$(CONFIG_SND_SOC_SAMSUNG_ABOX_AUDSP) += abox_audsp.o
+
+obj-$(CONFIG_SND_SOC_SAMSUNG_ABOX) += snd-soc-samsung-abox-gic.o
+snd-soc-samsung-abox-gic-y += abox_gic.o
+snd-soc-samsung-abox-gic-$(CONFIG_SND_SOC_SAMSUNG_ABOX) += abox_util.o
+
+obj-$(CONFIG_SEC_SND_SYNCHRONIZED_IPC) += snd-soc-samsung-abox-sync.o
+snd-soc-samsung-abox-sync-y := abox_synchronized_ipc.o
+
+obj-$(CONFIG_SEC_SND_ADAPTATION) += abox_adaptation.o
+
+obj-$(CONFIG_AUDIO_EXYNOS_KUNIT_TEST) += test/

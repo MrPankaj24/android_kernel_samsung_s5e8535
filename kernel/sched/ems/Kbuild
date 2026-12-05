@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+
+obj-$(CONFIG_SCHED_EMS) += ems.o
+ems-y += \
+	perf_events.o \
+	dslt.o \
+	hook.o \
+	main.o \
+	multi_load.o \
+	profile.o \
+	game/main.o \
+	game/fps_profiler.o \
+	game/task_profiler.o \
+	game/cpu_profiler.o \
+	game/profiler.o \
+	game/cleave.o \
+	game/dct.o
+ems-$(CONFIG_SCHED_EMS_CORE_SELECT) += \
+	core-select-main.o \
+	core.o \
+	sysbusy.o \
+	frt.o \
+	balance.o \
+	gsc.o \
+	tune.o
+ems-$(CONFIG_SCHED_EMS_FREQ_SELECT) += \
+	freq-select-main.o \
+	cpufreq.o \
+	freqboost.o \
+	ego.o \
+	energy_table.o
+ems-$(CONFIG_SCHED_EMS_IDLE_SELECT) += \
+	idle-select-main.o \
+	ecs.o \
+	ecs_dynamic.o \
+	halo.o \
+	freq_variant.o
+ems-$(CONFIG_SCHED_EMS_PAGO) += pago.o
+ems-$(CONFIG_SCHED_EMS_TASK_GROUP) += taskgroup.o
+ems-$(CONFIG_SCHED_EMS_DSU_SLICE_DOWN) += dsu_slice_down.o
+
+obj-$(CONFIG_EMS_EXYNOS_KUNIT_TEST) += ems_exynos_test.o
+ems_exynos_test-y += test/freqboost_test.o

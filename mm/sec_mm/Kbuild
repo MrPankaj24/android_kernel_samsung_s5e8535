@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/drivers/dma-buf/heaps/samsung
+ccflags-y += -I$(srctree)/drivers/iommu/samsung
+
+obj-$(CONFIG_SEC_MM) += sec_mm.o
+sec_mm-y += \
+	dump_tasks.o \
+	lowfile_detect.o \
+	panic_handler.o \
+	sec_mm_debug.o \
+	sec_mm_init.o \
+	sec_mm_rss_stat.o \
+	sec_mm_sysfs.o \
+	sec_mm_trace.o \
+	sec_mm_tune.o
