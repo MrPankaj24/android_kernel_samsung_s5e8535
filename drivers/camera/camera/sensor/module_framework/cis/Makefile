@@ -1,3 +1,8 @@
+obj-$(CONFIG_CAMERA_CIS_SC501_OBJ) += is-cis-sc501.o
+obj-$(CONFIG_CAMERA_CIS_IMX854_OBJ) += is-cis-imx854.o
+obj-$(CONFIG_CAMERA_CIS_GC50F0_OBJ) += is-cis-gc50f0.o
+obj-$(CONFIG_CAMERA_CIS_GC13A0_OBJ) += is-cis-gc13a0.o
+obj-$(CONFIG_CAMERA_CIS_GC05A3_OBJ) += is-cis-gc05a3.o
 obj-$(CONFIG_CAMERA_CIS_5E2_OBJ) += is-cis-5e2.o
 obj-$(CONFIG_CAMERA_CIS_5E3_OBJ) += is-cis-5e3.o
 obj-$(CONFIG_CAMERA_CIS_5E9_OBJ) += is-cis-5e9.o
@@ -88,8 +93,8 @@ obj-$(CONFIG_CAMERA_CIS_JN3_OBJ) += is-cis-jn3.o
 obj-$(CONFIG_CAMERA_CIS_ZEBU_OBJ) += is-cis-csm.o
 obj-$(CONFIG_CAMERA_CIS_CSIT_OBJ) += is-cis-csit.o
 
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera/include
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera/vendor
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera/sensor/module_framework
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera/sensor/
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera/include
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera/vendor
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera/sensor/module_framework
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera/sensor/

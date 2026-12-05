@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+fimc-is-$(CONFIG_CAMERA_VENDOR_MCD) += crc32.o is-device-af.o is-device-ois_common.o is-device-rom.o is-hw-api-ois-mcu-v1_1_1.o is-notifier.o is-sec-define.o is-sysfs-front.o is-sysfs-hwparam.o is-sysfs-ois.o is-sysfs-rear.o is-sysfs-sensor.o is-sysfs-svc.o is-sysfs.o is-vendor-device-info.o is-vendor-mipi.o is-vendor-ois-external-mcu.o is-vendor-ois-internal-mcu.o is-vendor-ois.o is-vendor.o
