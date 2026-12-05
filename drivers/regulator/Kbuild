@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+
+obj-$(CONFIG_REGULATOR_S2P) += s2p_regulator.o
+
+obj-$(CONFIG_DRV_SAMSUNG_PMIC) += pmic_class.o
+
+obj-$(CONFIG_REGULATOR_MAIN_PMIC) += main_pmic_regulator.o
+main_pmic_regulator-$(CONFIG_SOC_S5E9955) += s2se910_regulator.o
+main_pmic_regulator-$(CONFIG_SOC_S5E9965) += s2se912_regulator.o
+ifneq ($(filter y m,$(CONFIG_SOC_S5E8865) $(CONFIG_SOC_S5E8535) $(CONFIG_SOC_S5E8365)),)
+main_pmic_regulator-y += s2mpu15_regulator.o
+endif
+
+obj-$(CONFIG_REGULATOR_SUB_PMIC) += sub_pmic_regulator.o
+sub_pmic_regulator-$(CONFIG_SOC_S5E8865) += s2se510_regulator.o
+sub_pmic_regulator-$(CONFIG_SOC_S5E8535) += s2mpa05_regulator.o
+ifneq ($(filter y m,$(CONFIG_SOC_S5E9955) $(CONFIG_SOC_S5E9965)),)
+sub_pmic_regulator-y += s2se911_regulator.o
+endif
+
+obj-$(CONFIG_REGULATOR_EXTRA_PMIC) += extra_pmic_regulator.o
+extra_pmic_regulator-$(CONFIG_SOC_S5E9955) += s2mpa05_regulator.o
+extra_pmic_regulator-$(CONFIG_SOC_S5E9965) += s2se110_regulator.o
+
+obj-$(CONFIG_REGULATOR_RF_PMIC) += rf_pmic_regulator.o
+ifneq ($(filter y m,$(CONFIG_SOC_S5E9955) $(CONFIG_SOC_S5E9965)),)
+rf_pmic_regulator-y += s2rp910_regulator.o
+endif
+
+obj-$(CONFIG_REGULATOR_S2DOS05) += s2dos05_regulator.o
+s2dos05_regulator-y += \
+	s2dos05.o \
+	s2dos05_powermeter.o
+
+obj-$(CONFIG_REGULATOR_S2MPB03) += s2mpb03_regulator.o
+s2mpb03_regulator-y += s2mpb03.o
+
+obj-$(CONFIG_REGULATOR_S2MPB02) += s2mpb02_regulator.o
+s2mpb02_regulator-y += s2mpb02-regulator.o
+
+obj-$(CONFIG_REGULATOR_S2MPB06) += s2mpb06_regulator.o
+s2mpb06_regulator-y += s2mpb06-regulator.o
+
+obj-$(CONFIG_REGULATOR_S2DOS07) += s2dos07_regulator.o
+s2dos07_regulator-y += s2dos07.o

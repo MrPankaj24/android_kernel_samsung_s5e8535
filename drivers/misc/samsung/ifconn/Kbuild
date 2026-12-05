@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+obj-$(CONFIG_IFCONN_NOTIFIER_MODULE) += notifier_ifconn.o
+notifier_ifconn-y += ifconn_notifier.o
+
+obj-$(CONFIG_IFCONN_NOTIFIER_MODULE) += manager_ifconn.o
+manager_ifconn-y += ifconn_manager.o

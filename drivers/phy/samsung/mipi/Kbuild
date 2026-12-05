@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/drivers/pinctrl/samsung
+ccflags-y += -I$(srctree)/drivers/phy/samsung/usb
+
+obj-$(CONFIG_PHY_EXYNOS_MIPI_DSIM) += phy-exynos-mipi-dsim.o
+
+obj-$(CONFIG_PHY_EXYNOS_MIPI) += phy-exynos-mipi.o

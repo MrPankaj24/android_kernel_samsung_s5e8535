@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+ccflags-y += -I$(srctree)/drivers/iommu/samsung
+
+obj-$(CONFIG_VIDEO_EXYNOS_TSMUX) += tsmux.o
+tsmux-y += \
+	tsmux_dev.o \
+	tsmux_reg.o
+
+obj-$(CONFIG_TSMUX_EXYNOS_KUNIT_TEST) += tsmux_exynos_test.o
+tsmux_exynos_test-y += test/tsmux_kunit_test.o

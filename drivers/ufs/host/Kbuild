@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/drivers/ufs/host/s5e9955
+ccflags-y += -I$(srctree)/drivers/ufs/host/s5e9965
+ccflags-y += -I$(srctree)/drivers/ufs/host/s5e8865
+ccflags-y += -I$(srctree)/drivers/ufs/host/s5e8535
+ccflags-y += -I$(srctree)/drivers/ufs/host/s5e8365
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/abox
+ccflags-y += -I$(srctree)/drivers/pinctrl/samsung
+
+obj-$(CONFIG_SCSI_UFS_SAMSUNG) += ufs-exynos-core.o
+ufs-exynos-core-y += \
+	ufs-exynos.o \
+	ufs-exynos-dbg.o \
+	ufs-exynos-perf.o \
+	ufs-exynos-perf-devfreq.o \
+	ufs-exynos-perf-gear.o
+ufs-exynos-core-$(CONFIG_SOC_S5E9955) += \
+	s5e9955/ufs-cal-if.o \
+	s5e9955/ufs-cal-snr-if.o
+ufs-exynos-core-$(CONFIG_SOC_S5E9965) += \
+	s5e9965/ufs-cal-if.o \
+	s5e9965/ufs-cal-snr-if.o
+ufs-exynos-core-$(CONFIG_SOC_S5E8865) += \
+	s5e8865/ufs-cal-if.o \
+	s5e8865/ufs-cal-snr-if.o
+ufs-exynos-core-$(CONFIG_SOC_S5E8535) += \
+	s5e8535/ufs-cal-if.o \
+	s5e8535/ufs-cal-snr-if.o
+ufs-exynos-core-$(CONFIG_SOC_S5E8365) += \
+	s5e8365/ufs-cal-if.o \
+	s5e8365/ufs-cal-snr-if.o
+ufs-exynos-core-$(CONFIG_SCSI_UFS_EXYNOS_SRPMB) += ufs-exynos-srpmb.o
+ufs-exynos-core-$(CONFIG_SCSI_UFS_EXYNOS_FMP) += ufs-exynos-fmp.o
+
+obj-$(CONFIG_EXYNOS_UFS_KUNIT_TEST) += ufs_exynos_test.o
+ufs_exynos_test-y += test/ufs_exynos_test.o
+
+obj-$(CONFIG_EXYNOS_UFS_KUNIT_TEST) += fmp_exynos_test.o
+fmp_exynos_test-y += test/fmp_exynos_test.o

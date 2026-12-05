@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(srctree)/drivers/vision/coresight
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+ccflags-y += -I$(srctree)/drivers/iommu/samsung
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/abox
+
+obj-$(CONFIG_VISION_SUPPORT) += npu.o
+npu-y += \
+	npu/npu-log.o \
+	npu/npu-ver.o \
+	npu/npu-debug.o \
+	npu/npu-device.o \
+	npu/npu-clock.o \
+	npu/npu-vertex.o \
+	npu/npu-binary.o \
+	npu/npu-queue.o \
+	npu/npu-qos.o \
+	npu/npu-system.o \
+	npu/npu-syscall.o \
+	npu/npu-memory.o \
+	npu/npu-protodrv.o \
+	npu/npu-session.o \
+	npu/npu-if-session-protodrv.o \
+	npu/npu-if-protodrv-mbox2.o \
+	npu/npu-sessionmgr.o \
+	npu/npu-config.o \
+	npu/npu-profile-v2.o \
+	npu/npu-hw-device.o \
+	npu/npu-bts.o \
+	npu/npu-dvfs.o \
+	npu/npu-dtm.o \
+	npu/npu-util-statekeeper.o \
+	npu/npu-util-memdump.o \
+	npu/npu-scheduler.o \
+	npu/npu-pm.o \
+	npu/dsp-dhcp.o \
+	npu/npu-util-autosleepthr.o \
+	npu/npu-util-msgidgen.o \
+	npu/npu-util-regs.o \
+	npu/npu-util-common.o \
+	npu/npu-state.o \
+	npu/soc/npu-soc.o
+npu-$(CONFIG_SOC_S5E9955) += npu/soc/s5e9955/npu-s5e9955.o
+npu-$(CONFIG_SOC_S5E9965) += npu/soc/s5e9965/npu-s5e9965.o
+npu-$(CONFIG_SOC_S5E8865) += npu/soc/s5e8865/npu-s5e8865.o
+npu-$(CONFIG_NPU_MEMORY_MANAGEMENT) += npu/npu-memory-manual.o
+npu-$(CONFIG_NPU_USE_LLC) += npu/npu-llc.o
+npu-$(CONFIG_DEBUG_FS) += npu/npu-fw-test-handler.o
+npu-$(CONFIG_NPU_CHECK_PRECISION) += npu/npu-precision.o
+npu-$(CONFIG_NPU_INTERFACE) += \
+	npu/interface/hardware/mailbox_ipc.o \
+	npu/interface/hardware/npu-interface.o
+npu-$(CONFIG_NPU_STM) += npu/npu-stm.o
+npu-$(CONFIG_DSP_USE_VS4L) += \
+	npu/dl/dsp-common.o \
+	npu/dl/dsp-elf-loader.o \
+	npu/dl/dsp-hash.o \
+	npu/dl/dsp-dl-out-manager.o \
+	npu/dl/dsp-rule-reader.o \
+	npu/dl/dsp-list.o \
+	npu/dl/dsp-sxml.o \
+	npu/dl/dsp-dl-engine.o \
+	npu/dl/dsp-lib-manager.o \
+	npu/dl/dsp-gpt-manager.o \
+	npu/dl/dsp-xml-parser.o \
+	npu/dl/dsp-string-tree.o \
+	npu/dl/dsp-tlsf-allocator.o \
+	npu/dl/dsp-pm-manager.o \
+	npu/dl/dsp-llstack.o \
+	npu/dl/dsp-dl-linker.o \
+	npu/dsp-binary.o \
+	npu/dsp-util.o \
+	npu/dsp-kernel.o
+npu-$(CONFIG_NPU_WITH_CAM_NOTIFICATION) += npu/npu-cam-notify.o
+npu-$(CONFIG_NPU_AFM) += \
+	npu/npu-afm.o \
+	npu/npu-afm-debug.o
+npu-$(CONFIG_NPU_DD_GOVERNOR) += npu/npu-governor.o
+
+obj-$(CONFIG_NPU_CORESIGHT) += coresight/
+obj-$(CONFIG_NPU_CORESIGHT_STM) += stm/

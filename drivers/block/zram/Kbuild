@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+# Override upstream Makefile (which uses removed ZRAM symbols instead of VENDOR_ZRAM)
+# Samsung Exynos drivers (converted from BUILD.bazel)
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/mm/sec_mm
+ccflags-y += -I$(srctree)/drivers/dma-buf/heaps/samsung
+
+obj-$(CONFIG_VENDOR_ZRAM) += vendor-zram.o
+vendor-zram-y += \
+	zcomp.o \
+	zram_drv.o
+vendor-zram-$(CONFIG_VENDOR_ZRAM_BACKEND_APC) += backend_apc.o
+vendor-zram-$(CONFIG_VENDOR_ZRAM_BACKEND_LZO) += \
+	backend_lzorle.o \
+	backend_lzo.o
+vendor-zram-$(CONFIG_VENDOR_ZRAM_BACKEND_LZ4) += backend_lz4.o
+vendor-zram-$(CONFIG_VENDOR_ZRAM_BACKEND_LZ4HC) += backend_lz4hc.o
+vendor-zram-$(CONFIG_VENDOR_ZRAM_BACKEND_ZSTD) += backend_zstd.o
+vendor-zram-$(CONFIG_VENDOR_ZRAM_BACKEND_DEFLATE) += backend_deflate.o
+vendor-zram-$(CONFIG_VENDOR_ZRAM_BACKEND_842) += backend_842.o
+vendor-zram-$(CONFIG_ZRAM_EXT) += \
+	madvise.o \
+	zram_ext.o
+vendor-zram-$(CONFIG_ZRAM_VLU) += zram_vlu.o

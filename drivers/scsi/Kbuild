@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/drivers/ufs/host
+ccflags-y += -I$(srctree)/drivers/ufs/host/s5e9955
+ccflags-y += -I$(srctree)/drivers/ufs/host/s5e9965
+ccflags-y += -I$(srctree)/drivers/ufs/host/s5e8865
+ccflags-y += -I$(srctree)/drivers/ufs/host/s5e8535
+ccflags-y += -I$(srctree)/drivers/ufs/host/s5e8365
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+
+obj-$(CONFIG_UFS_SRPMB) += scsi_srpmb.o

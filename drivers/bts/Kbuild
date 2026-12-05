@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+
+obj-$(CONFIG_EXYNOS_BTS) += exynosbts.o
+exynosbts-y += exynos-bts.o
+exynosbts-$(CONFIG_SOC_S5E9955) += exynos-btsops9955.o
+exynosbts-$(CONFIG_SOC_S5E9965) += exynos-btsops9965.o
+exynosbts-$(CONFIG_SOC_S5E8865) += exynos-btsops8865.o
+exynosbts-$(CONFIG_SOC_S5E8535) += exynos-btsops8535.o
+exynosbts-$(CONFIG_SOC_S5E8365) += exynos-btsops8365.o

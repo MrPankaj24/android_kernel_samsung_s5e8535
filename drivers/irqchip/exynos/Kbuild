@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+obj-$(CONFIG_ARM_GIC_V3_VENDORHOOK) += irq-gic-v3-vh.o
+
+obj-$(CONFIG_ARM_EXYNOS_GIC_V3_ITS) += exynos-irq-gic-v3-its.o
+
+obj-$(CONFIG_ARM_GIC_VENDORHOOK) += irq-gic-vh.o

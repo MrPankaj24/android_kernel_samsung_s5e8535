@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(src)
+
+obj-$(CONFIG_EXYNOS_FMP) += fmp-core.o
+fmp-core-y += \
+	fmp.o \
+	fmp_fips_cipher.o \
+	fmp_fips_fops.o \
+	fmp_fips_main.o \
+	fmp_test.o

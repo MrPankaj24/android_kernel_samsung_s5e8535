@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+obj-$(CONFIG_PHY_EXYNOS_MIPI_DSIM) += mipi/
+obj-$(CONFIG_PHY_EXYNOS_MIPI) += mipi/
+obj-$(CONFIG_EXYNOS_PHYCAL_IF) += pcie/
+obj-$(CONFIG_PHY_EXYNOS_USBDRD) += usb/
+obj-$(CONFIG_PHY_EXYNOS_EUSB_REPEATER) += usb/

@@ -6,4 +6,14 @@ obj-$(CONFIG_GPIO_DEBUG)		+= gpio_debug/
 obj-$(CONFIG_SAMSUNG_KIC)		+= kic/
 obj-$(CONFIG_SCSC_BT)			+= scsc_bt/
 obj-$(CONFIG_MUIC_SAMSUNG_IFPMIC)	+= ifconn/
-obj-$(CONFIG_MUIC_SAMSUNG_IFPMIC)	+= muic/
+
+obj-$(CONFIG_HARDENING_TEST) += hardening/
+
+obj-$(CONFIG_SLSI_BT) += slsi_bt/
+
+ifdef CONFIG_SOC_S5E8365
+obj-$(CONFIG_SCSC_BT) += hm_scsc_bt/
+endif
+
+obj-$(CONFIG_SCSC_CORE) += slsi_core/
+obj-$(CONFIG_SCSC_CORE_CM) += slsi_core/

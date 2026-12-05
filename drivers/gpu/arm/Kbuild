@@ -20,3 +20,8 @@
 ifeq ($(CONFIG_MALI_DDK_VALHALL_R49P1),y)
         obj-$(CONFIG_MALI_MIDGARD) += v_r49p1/
 endif
+
+ifeq ($(CONFIG_MALI_DDK_VALHALL_R54P1),y)
+	obj-$(CONFIG_MALI_MIDGARD) += v_r54p1/
+endif
+obj-$(CONFIG_MALI_EXYNOS_KUNIT_TEST) += exynos/test/

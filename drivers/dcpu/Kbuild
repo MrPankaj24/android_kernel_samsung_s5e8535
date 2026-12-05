@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+ccflags-y += -I$(srctree)/drivers/iommu/samsung
+
+obj-$(CONFIG_EXYNOS_DCPU) += exynos_dcpu.o
+exynos_dcpu-y += \
+	cal_ts/cal_common.o \
+	cal_ts/cal_mailbox.o \
+	cal_ts/cal_mcu.o \
+	cal_ts/cal_mem.o \
+	cal_ts/cal_pwr.o \
+	dcpu_dbg.o \
+	dcpu_dev.o \
+	dcpu_drv.o \
+	dcpu_proc.o
+exynos_dcpu-$(CONFIG_EXYNOS_MEMORY_LOGGER) += dcpu_memlog.o

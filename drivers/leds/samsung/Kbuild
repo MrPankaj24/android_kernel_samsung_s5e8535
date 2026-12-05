@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+obj-$(CONFIG_LEDS_S2MPB02_FLASH) += leds-s2mpb02.o
+
+obj-$(CONFIG_LEDS_S2MU106_FLASH) += leds-s2mu106.o

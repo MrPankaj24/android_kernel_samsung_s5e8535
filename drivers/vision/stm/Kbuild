@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+obj-$(CONFIG_NPU_CORESIGHT_STM) += stm.o
+stm-y += \
+	core.o \
+	ftrace.o \
+	p_basic.o \
+	policy.o

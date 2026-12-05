@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/abox
+ccflags-y += -I$(srctree)/drivers/cpufreq/test
+
+obj-$(CONFIG_EXYNOS_CPUFREQ) += exynos-cpufreq.o
+
+obj-$(CONFIG_EXYNOS_DSUFREQ) += exynos-dsufreq.o
+
+obj-$(CONFIG_FREQ_QOS_TRACER) += freq-qos-tracer.o
+
+obj-$(CONFIG_CPU_EXYNOS_KUNIT_TEST) += cpu_exynos_test.o
+cpu_exynos_test-y += test/cpu_exynos_test.o

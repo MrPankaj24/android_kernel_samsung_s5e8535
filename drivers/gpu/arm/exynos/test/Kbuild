@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(srctree)/drivers/gpu/arm
+ccflags-y += -I$(srctree)/drivers/gpu/arm/exynos
+ccflags-y += -I$(srctree)/drivers/gpu/arm/exynos/backend
+ccflags-y += -I$(srctree)/drivers/gpu/arm/exynos/frontend
+ccflags-y += -I$(srctree)/drivers/gpu/arm/exynos/include
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/arbiter
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/backend/gpu
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/context
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/debug
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/debug/backend
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/device
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/gpu
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/hw_access
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/hw_access/regmap
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/hwcnt
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/ipa
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/ipa/backend
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/jm
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/mmu
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/mmu/backend
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/thirdparty
+ccflags-y += -I$(srctree)/drivers/gpu/arm/v_r54p1/tl
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+ccflags-y += -DMALI_USE_CSF=0
+ccflags-y += -DMALI_CUSTOMER_RELEASE=1
+ccflags-y += -DMALI_UNIT_TEST=0
+ccflags-y += -DMALI_JIT_PRESSURE_LIMIT_BASE=0
+ccflags-y += -DCONFIG_MALI_DEBUG
+ccflags-y += -DMALI_RELEASE_NAME="r54p1-12eac0"
+ccflags-y += -DMALI_COVERAGE=0
+ccflags-y += -DMALI_KERNEL_TEST_API=0
+ccflags-y += -DTSG_VERSION="_v3"
+
+obj-$(CONFIG_MALI_EXYNOS_KUNIT_TEST) += gpu_exynos_test.o
+gpu_exynos_test-y += \
+	gpex_kunit_test.o \
+	gpex_utils.o

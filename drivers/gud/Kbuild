@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+obj-$(CONFIG_SOC_S5E8365) += gud-s5e8365/
+obj-$(CONFIG_SOC_S5E8535) += gud-s5e8535/
+obj-$(CONFIG_SOC_S5E8855) += gud-s5e8855/
+obj-$(CONFIG_SOC_S5E8865) += gud-s5e8865/
+obj-$(CONFIG_SOC_S5E9945) += gud-s5e9945/
+obj-$(CONFIG_SOC_S5E9955) += gud-s5e9955/
+obj-$(CONFIG_SOC_S5E9965) += gud-s5e9965/

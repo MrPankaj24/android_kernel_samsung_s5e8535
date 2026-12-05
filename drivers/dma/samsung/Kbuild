@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+obj-$(CONFIG_SAMSUNG_PDMA) += samsung-pdma.o
+samsung-pdma-y += \
+	samsung-pl330.o \
+	samsung-pdma-interface.o

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ifneq ($(filter y,$(CONFIG_SOC_S5E9955) $(CONFIG_SOC_S5E9965)),)
+obj-y += pcie_scsc/
+else ifneq ($(filter y,$(CONFIG_SOC_S5E8855) $(CONFIG_SOC_S5E8865)),)
+obj-y += scsc/
+else ifeq ($(CONFIG_SOC_S5E8365),y)
+obj-y += hm_scsc/
+endif

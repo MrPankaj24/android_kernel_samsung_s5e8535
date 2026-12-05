@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(src)
+
+obj-$(CONFIG_SEC_NFC) += sec_nfc.o
+
+obj-$(CONFIG_SEC_NFC_KUNIT_TEST) += nfc_exynos_test.o
+nfc_exynos_test-y += test/sec_nfc_kunit_test.o
