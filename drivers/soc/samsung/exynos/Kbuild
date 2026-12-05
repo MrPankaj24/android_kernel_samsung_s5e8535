@@ -2,3 +2,33 @@
 
 # ICM(Exynos Isolated CryptoManager)
 obj-$(CONFIG_EXYNOS_ICM)		+= exynos-icm.o
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+obj-$(CONFIG_EXYNOS_ACPM) += acpm/
+obj-$(CONFIG_CAL_IF) += cal-if/
+obj-$(CONFIG_EXYNOS_CHIPID_V2) += chip-id/
+obj-$(CONFIG_CONTEXTHUB) += contexthub/
+obj-$(CONFIG_EXYNOS_MODEM_IF) += cpif/
+obj-$(CONFIG_CUSTOS) += custos/
+obj-$(CONFIG_DEBUG_SNAPSHOT) += debug/
+obj-$(CONFIG_EXYNOS_ESCA_DVFS_MANAGER) += dm/
+obj-$(CONFIG_ECT) += ect_parser/
+obj-$(CONFIG_EXYNOS_ECU) += ecu/
+obj-$(CONFIG_EXYNOS_ESCA) += esca/
+obj-$(CONFIG_EXYNOS_EL2) += exynos-el2/
+obj-$(CONFIG_EXYNOS_S2MPU) += exynos-el2/
+obj-$(CONFIG_EXYNOS_HDCP2) += exynos-hdcp/
+obj-$(CONFIG_EXYNOS_SENSORS_NTC_THERMISTOR) += exynos-ntc/
+obj-$(CONFIG_EXYNOS_PD) += exynos-pd/
+obj-$(CONFIG_EXYNOS_PM) += exynos-pm/
+obj-$(CONFIG_EXYNOS_WOW) += exynos-wow/
+obj-$(CONFIG_EXYNOS_GNSS_IF_SPI) += gnss_spi/
+obj-$(CONFIG_EXYNOS_GNSS_IF) += gnssif/
+obj-$(CONFIG_HTS) += hts/
+obj-$(CONFIG_EXYNOS_MCINFO) += mcinfo/
+obj-$(CONFIG_EXYNOS_PM_QOS) += pm_qos/
+obj-$(CONFIG_EXYNOS_PMU_IF) += pmu-if/
+obj-$(CONFIG_EXYNOS_PROFILER_MAIN) += profiler/
+obj-$(CONFIG_EXYNOS_PSP) += psp/
+obj-y += security/
+obj-$(CONFIG_EXYNOS_USI_V2) += usi/

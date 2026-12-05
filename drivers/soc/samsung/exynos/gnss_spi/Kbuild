@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+obj-$(CONFIG_EXYNOS_GNSS_IF_SPI_KUNIT_TEST) += gnss_spi_exynos_test.o
+gnss_spi_exynos_test-y += test/gnss_spi_exynos_test.o

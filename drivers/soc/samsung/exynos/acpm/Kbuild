@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+
+obj-$(CONFIG_EXYNOS_ACPM) += exynos-acpm.o
+exynos-acpm-y += \
+	acpm.o \
+	acpm_ipc.o \
+	acpm_mfd_spmi.o
+
+obj-$(CONFIG_EXYNOS_FLEXPMU_DBG) += exynos-flexpmu-dbg.o
+exynos-flexpmu-dbg-y += flexpmu_dbg.o
+
+obj-$(CONFIG_EXYNOS_ACPM_PLGDBG) += plugin_dbg.o
+
+obj-$(CONFIG_EXYNOS_ACPM_MFD_BUS) += acpm-mfd-bus.o
+acpm-mfd-bus-y += acpm_mfd_bus.o

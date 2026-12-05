@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+
+obj-$(CONFIG_CONTEXTHUB) += contexthub.o
+contexthub-y += \
+	chub_boot.o \
+	chub.o \
+	debug.o \
+	comms.o \
+	mailbox_chub.o \
+	mailbox.o \
+	log.o \
+	ipc_ap.o \
+	ipc.o \
+	main.o \
+	chre.o
+contexthub-$(CONFIG_SHUB) += chub_shub.o
+
+obj-$(CONFIG_CHUB_EXYNOS_KUNIT_TEST) += test/
