@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+
+obj-$(CONFIG_KEYBOARD_S2P) += s2p_key.o
+
+obj-$(CONFIG_KEYBOARD_MAIN_PMIC) += main_pmic_key.o
+main_pmic_key-$(CONFIG_SOC_S5E9955) += s2se910_key.o
+main_pmic_key-$(CONFIG_SOC_S5E9965) += s2se912_key.o
+ifneq ($(filter y m,$(CONFIG_SOC_S5E8865) $(CONFIG_SOC_S5E8535) $(CONFIG_SOC_S5E8365)),)
+main_pmic_key-y += s2mpu15_key.o
+endif

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+obj-$(CONFIG_VIDEO_EXYNOS_REPEATER) += repeater.o
+repeater-y += \
+	repeater_dev.o \
+	repeater_buf.o

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/vts
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/abox
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+
+obj-$(CONFIG_SND_SOC_SAMSUNG_SLIF) += snd-soc-samsung-slif.o
+snd-soc-samsung-slif-$(CONFIG_SND_SOC_SAMSUNG_SLIF) += \
+	slif_clk_table.o \
+	slif_soc.o \
+	slif.o \
+	slif_util.o

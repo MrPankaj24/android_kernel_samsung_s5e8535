@@ -1,11 +1,29 @@
 # SPDX-License-Identifier: GPL-2.0-only
 
-subdir-ccflags-y += -I$(srctree)
+include $(src)/Makefile
 
-#CPUIDLE
-obj-$(CONFIG_EXYNOS_IDLE_LAT)	+= exynos-idle-lat.o
+subdir-ccflags-y += -I$(srctree)
 
 # HW Decomp
 obj-$(CONFIG_VENDOR_ZRAM_LZO_HW_DECOMP)	+= hwdecomp/
 
 obj-y				+= test/
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+obj-$(CONFIG_EXYNOS_AFM) += afm/
+obj-$(CONFIG_EXYNOS_BCM_DBG) += bcmdbg/
+obj-$(CONFIG_EXYNOS_BCM_DBG_GNR) += bcmdbg/
+obj-$(CONFIG_EXYNOS_BDU) += bdu/
+obj-$(CONFIG_EXYNOS_BOOTTIME) += boottime/
+obj-$(CONFIG_EXYNOS_CPU_PHYID) += cpu-phyid/
+obj-$(CONFIG_EXYNOS_CPUHP) += cpuhp/
+obj-$(CONFIG_EXYNOS_CPUPM) += cpupm/
+obj-y += exynos/
+obj-$(CONFIG_EXYNOS_IDLE_LAT) += idlelat/
+obj-$(CONFIG_EXYNOS_LLCGOV) += exynos-llcgov.o
+obj-$(CONFIG_EXYNOS_MIFGOV) += mifgov/
+obj-$(CONFIG_EXYNOS_MPAM_ARCH) += mpam/
+obj-$(CONFIG_EXYNOS_SCI) += sci/
+obj-$(CONFIG_EXYNOS_SCI_DBG) += scidbg/
+obj-$(CONFIG_EXYNOS_UFCC) += ufcc/
+obj-$(CONFIG_EXYNOS_PERF) += xperf/

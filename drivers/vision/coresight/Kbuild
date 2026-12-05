@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(src)
+
+obj-$(CONFIG_NPU_CORESIGHT) += coresight.o
+coresight-y += \
+	coresight-catu.o \
+	coresight-cfg-afdo.o \
+	coresight-cfg-preload.o \
+	coresight-config.o \
+	coresight-core.o \
+	coresight-etm-perf.o \
+	coresight-funnel.o \
+	coresight-platform.o \
+	coresight-replicator.o \
+	coresight-stm.o \
+	coresight-syscfg.o \
+	coresight-syscfg-configfs.o \
+	coresight-sysfs.o \
+	coresight-tmc-core.o \
+	coresight-tmc-etf.o \
+	coresight-tmc-etr.o \
+	coresight-tpiu.o \
+	coresight-trace-id.o

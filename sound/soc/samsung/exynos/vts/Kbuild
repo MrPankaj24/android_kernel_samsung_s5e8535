@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+
+obj-$(CONFIG_SND_SOC_SAMSUNG_VTS) += snd-soc-samsung-vts.o
+snd-soc-samsung-vts-y += vts.o
+snd-soc-samsung-vts-$(CONFIG_SND_SOC_SAMSUNG_VTS) += \
+	vts_qos.o \
+	vts_log.o \
+	vts_dma.o \
+	vts_util.o \
+	vts_res.o \
+	vts_pcm_dump.o \
+	vts_misc.o \
+	vts_ipc.o \
+	vts_ctrl.o \
+	vts_proc.o
+snd-soc-samsung-vts-$(CONFIG_SND_SOC_SAMSUNG_VTS_V3) += vts_soc_v3.o
+snd-soc-samsung-vts-$(CONFIG_SND_SOC_SAMSUNG_VTS_V3_1) += vts_soc_v3_1.o
+snd-soc-samsung-vts-$(CONFIG_SND_SOC_SAMSUNG_VTS_V4) += vts_soc_v4.o
+snd-soc-samsung-vts-$(CONFIG_SND_SOC_SAMSUNG_VTS_V4_1) += vts_soc_v4_1.o
+snd-soc-samsung-vts-$(CONFIG_SND_SOC_SAMSUNG_VTS_V5) += vts_soc_v5.o
+snd-soc-samsung-vts-$(CONFIG_SND_SOC_SAMSUNG_VTS_V5_1) += vts_soc_v5_1.o
+snd-soc-samsung-vts-$(CONFIG_SND_SOC_SAMSUNG_VTS_V6) += vts_soc_v6.o
+snd-soc-samsung-vts-$(CONFIG_SND_SOC_SAMSUNG_VTS_V6_1) += vts_soc_v6_1.o
+
+obj-$(CONFIG_SND_SOC_SAMSUNG_MAILBOX) += snd-soc-samsung-vts-mailbox.o
+snd-soc-samsung-vts-mailbox-y += mailbox.o
+snd-soc-samsung-vts-mailbox-$(CONFIG_SND_SOC_SAMSUNG_MAILBOX) += vts_irq.o
+
+obj-$(CONFIG_VTS_EXYNOS_KUNIT_TEST) += test/

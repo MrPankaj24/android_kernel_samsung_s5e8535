@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+ccflags-y += -I$(srctree)/drivers/pinctrl/samsung
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+
+obj-$(CONFIG_MMC_DW_SAMSUNG) += dw_mmc-samsung.o
+dw_mmc-samsung-y += dw_mmc.o
+
+obj-$(CONFIG_MMC_DW_PLTFM_SAMSUNG) += dw_mmc-pltfm-samsung.o
+dw_mmc-pltfm-samsung-y += dw_mmc-pltfm.o
+
+obj-$(CONFIG_MMC_DW_EXYNOS_SAMSUNG) += dw_mmc-exynos-samsung.o
+dw_mmc-exynos-samsung-y += dw_mmc-exynos.o

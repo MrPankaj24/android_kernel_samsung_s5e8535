@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/abox
+
+obj-$(CONFIG_AUDIO_EXYNOS_KUNIT_TEST) += audio_exynos_test.o

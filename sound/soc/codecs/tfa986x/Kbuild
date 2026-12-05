@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(src)
+
+obj-$(CONFIG_SND_SOC_TFA986X) += snd-soc-tfa986x.o
+snd-soc-tfa986x-y += \
+	tfa98xx.o \
+	tfa_container.o \
+	tfa_dsp.o \
+	tfa_init.o \
+	tfa_stc.o \
+	tfa_cal.o
+
+obj-$(CONFIG_SND_SOC_TFA986X) += snd-soc-tfa_sysfs.o
+snd-soc-tfa_sysfs-y += \
+	tfa_sysfs.o \
+	tfa_stc.o \
+	tfa_cal.o

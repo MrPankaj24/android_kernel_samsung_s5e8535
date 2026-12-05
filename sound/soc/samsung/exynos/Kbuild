@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/codecs/s5m3500x
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/abox
+ccflags-y += -I$(srctree)/drivers/dpu
+ccflags-y += -I$(srctree)/drivers/dpu/cal_common
+ccflags-y += -I$(srctree)/drivers/dpu/mcd_cal
+ccflags-y += -I$(srctree)/drivers/dpu/displayport
+ccflags-y += -I$(srctree)/drivers/dpu/include
+ccflags-y += -I$(srctree)/drivers/dpu/panel
+ccflags-y += -I$(srctree)/drivers/pinctrl/samsung
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+ccflags-y += -I$(srctree)/drivers/iommu/samsung
+ccflags-y += -I$(srctree)/drivers/usb/dwc3
+ccflags-y += -I$(srctree)/drivers/usb/dwc3/storage
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/exynos-hdcp
+ccflags-y += -I$(srctree)/sound/usb
+ccflags-y += -I$(src)
+
+obj-$(CONFIG_SND_SOC_SAMSUNG_AUDIO) += exynos_sound.o
+exynos_sound-$(CONFIG_SND_SOC_SAMSUNG_EXYNOS9955_SOUND) += exynos9955_sound.o
+exynos_sound-$(CONFIG_SND_SOC_SAMSUNG_EXYNOS9965_SOUND) += exynos9965_sound.o
+exynos_sound-$(CONFIG_SND_SOC_SAMSUNG_EXYNOS8865_SOUND) += exynos8865_sound.o
+exynos_sound-$(CONFIG_SND_SOC_SAMSUNG_EXYNOS8365_SOUND) += exynos8365_sound.o
+
+obj-$(CONFIG_SND_SOC_SAMSUNG_DISPLAYPORT) += snd-soc-dp_dma.o
+snd-soc-dp_dma-$(CONFIG_SND_SOC_SAMSUNG_DISPLAYPORT) += dp_dma.o
+
+obj-$(CONFIG_SND_SOC_SAMSUNG_AUDIO) += sec_audio_exynos.o
+
+obj-$(CONFIG_SND_SOC_SAMSUNG_AUDIO) += snd_debug_proc.o
+
+obj-$(CONFIG_SND_SOC_SAMSUNG_ABOX) += abox/
+obj-$(CONFIG_SND_SOC_SAMSUNG_S5M3500X) += codecs/s5m3500x/
+obj-$(CONFIG_SND_SOC_SAMSUNG_SLIF) += slif/
+obj-$(CONFIG_SND_SOC_SAMSUNG_VTS) += vts/

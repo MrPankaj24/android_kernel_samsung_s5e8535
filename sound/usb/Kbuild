@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+subdir-ccflags-y	+= -I$(srctree)/sound \
+			   -I$(srctree)/sound/usb \
+			   -I$(srctree)/include/linux
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/abox
+
+obj-$(CONFIG_SND_EXYNOS_USB_AUDIO) += exynos-usb-audio-offloading.o
+exynos-usb-audio-offloading-y := exynos_usb_audio.o

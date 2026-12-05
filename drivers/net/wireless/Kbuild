@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+ifneq ($(filter y,$(CONFIG_SOC_S5E9955) $(CONFIG_SOC_S5E9965)),)
+obj-$(CONFIG_SCSC_WLAN) += pcie_scsc/
+else ifneq ($(filter y,$(CONFIG_SOC_S5E8855) $(CONFIG_SOC_S5E8865)),)
+obj-$(CONFIG_SCSC_WLAN) += scsc/
+else ifeq ($(CONFIG_SOC_S5E8365),y)
+obj-$(CONFIG_SCSC_WLAN) += hm_scsc/
+endif

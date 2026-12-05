@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+
+obj-$(CONFIG_S3C2410_WATCHDOG_EXT) += s3c2410_wdt_ext.o
+
+obj-$(CONFIG_WATCHDOG_EXYNOS_KUNIT_TEST) += watchdog_exynos_test.o
+watchdog_exynos_test-y += test/exynos_watchdog_test.o

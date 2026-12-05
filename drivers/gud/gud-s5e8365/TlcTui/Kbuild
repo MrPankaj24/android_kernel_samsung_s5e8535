@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -DNDEBUG -Wno-declaration-after-statement -DUSE_DMA_HEAP_ALLOC
+ccflags-$(CONFIG_TRUSTONIC_TEE_DEBUG) += -DDEBUG
+ccflags-y += -I$(srctree)/drivers/gud/gud-s5e8365/MobiCoreDriver/public
+ccflags-y += -I$(srctree)/drivers/gud/gud-s5e8365/TlcTui -I$(srctree)/drivers/gud/gud-s5e8365/TlcTui/inc -I$(srctree)/drivers/gud/gud-s5e8365/TlcTui/public
+ccflags-y += -I$(srctree)/drivers/dpu -I$(srctree)/drivers/dpu/include
+
+obj-$(CONFIG_TRUSTONIC_TRUSTED_UI) += t-base-tui.o
+t-base-tui-y := main.o tlcTui.o trustedui.o tui-hal.o

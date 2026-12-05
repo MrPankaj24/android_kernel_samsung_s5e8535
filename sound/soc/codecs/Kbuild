@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+obj-$(CONFIG_SND_SOC_CS35L43) += cs35l43/
+obj-$(CONFIG_SND_SOC_ABOX_WM_ADSP) += cs35l43/
+obj-$(CONFIG_SND_SOC_TFA986X) += tfa986x/

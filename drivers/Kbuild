@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+obj-$(CONFIG_VIDEO_EXYNOS_APV)		+= apv/
+obj-$(CONFIG_EXYNOS_BTS)		+= bts/
+obj-$(CONFIG_CLKSRC_EXYNOS_MCT_V3)	+= clocksources/
+obj-$(CONFIG_VIDEO_EXYNOS_PABLO_ISP)	+= camera/
+obj-$(CONFIG_EXYNOS_DCPU)		+= dcpu/
+obj-$(CONFIG_DRM_SAMSUNG_DPU)		+= dpu/
+obj-$(CONFIG_TRUSTONIC_TEE)		+= gud/
+obj-$(CONFIG_VIDEO_EXYNOS_MFC)		+= mfc/
+obj-$(CONFIG_VIDEO_EXYNOS_REPEATER)	+= repeater/
+obj-$(CONFIG_VIDEO_EXYNOS_SCALER)	+= scaler/
+obj-$(CONFIG_VIDEO_EXYNOS_SMFC)		+= smfc/
+obj-$(CONFIG_VIDEO_EXYNOS_TSMUX)	+= tsmux/
+obj-$(CONFIG_VISION_SUPPORT)		+= vision/
+obj-$(CONFIG_ARCH_EXYNOS)		+= misc/samsung/

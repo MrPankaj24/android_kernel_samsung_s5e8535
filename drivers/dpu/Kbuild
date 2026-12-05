@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/drivers/dpu/cal_common
+ccflags-y += -I$(srctree)/drivers/dpu/mcd_cal
+ccflags-y += -I$(srctree)/drivers/dpu/displayport
+ccflags-y += -I$(srctree)/drivers/dpu/include
+ccflags-y += -I$(srctree)/drivers/dpu/panel
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+ccflags-y += -I$(srctree)/drivers/iommu/samsung
+ccflags-y += -I$(srctree)/drivers/usb/dwc3
+ccflags-y += -I$(srctree)/drivers/usb/dwc3/storage
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/exynos-hdcp
+ccflags-y += -I$(srctree)/sound/usb
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/abox
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/vts
+ccflags-y += -I$(srctree)/drivers/pinctrl/samsung
+ccflags-y += -I$(srctree)/drivers/phy/samsung/usb
+
+obj-$(CONFIG_DRM_SAMSUNG_DPU) += exynos_drmdpu.o
+exynos_drmdpu-y += \
+	exynos_drm_drv.o \
+	exynos_drm_fb.o \
+	exynos_drm_format.o \
+	exynos_drm_crtc.o \
+	exynos_drm_plane.o \
+	exynos_drm_encoder.o \
+	exynos_drm_connector.o \
+	exynos_drm_debug.o \
+	exynos_drm_gem.o \
+	exynos_drm_tui.o \
+	exynos_drm_partial.o \
+	exynos_drm_recovery.o \
+	exynos_drm_freq_hop.o \
+	exynos_drm_dsc.o \
+	exynos_drm_hibernation.o \
+	exynos_drm_sfr_dma.o \
+	exynos_drm_hwapg.o \
+	exynos_drm_bridge.o \
+	exynos_drm_self_refresh.o \
+	exynos_drm_fence.o
+exynos_drmdpu-$(CONFIG_SOC_S5E9965) += \
+	cal_ts/decon_reg.o \
+	cal_ts/dpp_reg.o \
+	cal_ts/dpuf_reg.o \
+	cal_ts/dqe_reg.o \
+	cal_ts/dsim_reg.o \
+	cal_ts/dsimfc_reg.o \
+	cal_ts/hdr_reg.o \
+	cal_ts/sfrdma_reg.o \
+	cal_ts/vmc_reg.o
+exynos_drmdpu-$(CONFIG_SOC_S5E9955) += \
+	cal_sl/decon_reg.o \
+	cal_sl/dpp_reg.o \
+	cal_sl/dpuf_reg.o \
+	cal_sl/dqe_reg.o \
+	cal_sl/dsim_reg.o \
+	cal_sl/dsimfc_reg.o \
+	cal_sl/hdr_reg.o \
+	cal_sl/sfrdma_reg.o \
+	cal_sl/vmc_reg.o
+exynos_drmdpu-$(CONFIG_SOC_S5E8865) += \
+	cal_tr/decon_reg.o \
+	cal_tr/dpp_reg.o \
+	cal_tr/dqe_reg.o \
+	cal_tr/dsim_reg.o \
+	cal_tr/dsimfc_reg.o \
+	cal_tr/hdr_reg.o \
+	cal_tr/sfrdma_reg.o
+exynos_drmdpu-$(CONFIG_SOC_S5E8535) += \
+	cal_rc/decon_reg.o \
+	cal_rc/dpp_reg.o \
+	cal_rc/dqe_reg.o \
+	cal_rc/dsim_reg.o \
+	cal_rc/dsimfc_reg.o \
+	cal_rc/hdr_reg.o \
+	cal_rc/sfrdma_reg.o
+exynos_drmdpu-$(CONFIG_SOC_S5E8365) += \
+	cal_tl/decon_reg.o \
+	cal_tl/dpp_reg.o \
+	cal_tl/dqe_reg.o \
+	cal_tl/dsim_reg.o \
+	cal_tl/dsimfc_reg.o \
+	cal_tl/hdr_reg.o \
+	cal_tl/sfrdma_reg.o
+exynos_drmdpu-$(CONFIG_DRM_SAMSUNG_DECON) += exynos_drm_decon.o
+exynos_drmdpu-$(CONFIG_DRM_SAMSUNG_DPP) += \
+	exynos_drm_dpp.o \
+	exynos_drm_dpuf.o
+exynos_drmdpu-$(CONFIG_DRM_SAMSUNG_DSI) += exynos_drm_dsim.o
+exynos_drmdpu-$(CONFIG_DRM_SAMSUNG_WB) += exynos_drm_writeback.o
+exynos_drmdpu-$(CONFIG_DRM_SAMSUNG_DP) += \
+	displayport/exynos_drm_dp.o \
+	displayport/exynos_drm_dp_edid.o \
+	displayport/exynos_drm_dp_hdcp13.o \
+	displayport/exynos_drm_dp_hdcp22_if.o
+exynos_drmdpu-$(CONFIG_DRM_SAMSUNG_DP_S5E9965) += cal_ts/dp_reg.o
+exynos_drmdpu-$(CONFIG_DRM_SAMSUNG_DQE) += exynos_drm_dqe.o
+exynos_drmdpu-$(CONFIG_DRM_SAMSUNG_HDR) += exynos_drm_hdr.o
+exynos_drmdpu-$(CONFIG_EXYNOS_DMA_DSIMFC) += exynos_drm_dsimfc.o
+exynos_drmdpu-$(CONFIG_EXYNOS_DSIM_SYNC_CMD) += exynos_drm_dsim_sync_cmd.o
+exynos_drmdpu-$(CONFIG_EXYNOS_VMC) += exynos_drm_vmc.o
+exynos_drmdpu-$(CONFIG_EXYNOS_BTS) += \
+	exynos_drm_bts.o \
+	exynos_drm_bts_hint.o
+exynos_drmdpu-$(CONFIG_EXYNOS_PROFILER_GPU) += exynos_drm_profiler.o
+exynos_drmdpu-$(CONFIG_DRM_MCD_COMMON) += \
+	mcd_cal/mcd_drm_dsim.o \
+	mcd_cal/mcd_drm_helper.o
+
+obj-$(CONFIG_DRM_PANEL_SAMSUNG_COMMON) += panel/
+obj-$(CONFIG_DPU_EXYNOS_KUNIT_TEST) += tests/

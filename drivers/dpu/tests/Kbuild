@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(srctree)/drivers/dpu
+ccflags-y += -I$(srctree)/drivers/dpu/cal_common
+ccflags-y += -I$(srctree)/drivers/dpu/mcd_cal
+ccflags-y += -I$(srctree)/drivers/dpu/displayport
+ccflags-y += -I$(srctree)/drivers/dpu/include
+ccflags-y += -I$(srctree)/drivers/dpu/panel
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+ccflags-y += -I$(srctree)/drivers/iommu/samsung
+ccflags-y += -I$(srctree)/drivers/usb/dwc3
+ccflags-y += -I$(srctree)/drivers/usb/dwc3/storage
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/exynos-hdcp
+ccflags-y += -I$(srctree)/sound/usb
+
+obj-$(CONFIG_DPU_EXYNOS_KUNIT_TEST) += dpu_exynos_test.o
+dpu_exynos_test-y += \
+	dpu_kunit_helper.o \
+	exynos_drm_fb_test.o \
+	exynos_drm_partial_test.o
+dpu_exynos_test-$(CONFIG_DPU_DSIM_BIST_KUNIT_TEST) += dpu_kunit_dsim_bist.o
+dpu_exynos_test-$(CONFIG_DPU_DECON_COLORMAP_KUNIT_TEST) += dpu_kunit_decon_colormap.o
+dpu_exynos_test-$(CONFIG_DPU_DMA_KUNIT_TEST) += dpu_kunit_dma_buf.o

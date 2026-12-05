@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(srctree)/drivers/iommu/samsung
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+
+obj-$(CONFIG_VIDEO_EXYNOS_SMFC) += smfc.o
+smfc-y += \
+	smfc-dev.o \
+	smfc-regs.o \
+	smfc-stream-parser.o \
+	smfc-v4l2-ioctls.o
+
+obj-$(CONFIG_SMFC_EXYNOS_KUNIT_TEST) += smfc_exynos_test.o
+smfc_exynos_test-y += test/smfc_kunit_test.o

@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/abox
+ccflags-y += -I$(srctree)/drivers/pinctrl/samsung
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/vts
+
+obj-$(CONFIG_ARM_EXYNOS_DEVFREQ) += exynos_devfreq.o
+ifneq ($(filter y,$(CONFIG_SOC_S5E8365) $(CONFIG_SOC_S5E8535)),)
+exynos_devfreq-y += acpm/exynos-devfreq.o acpm/governor_simpleinteractive.o
+else
+exynos_devfreq-y += exynos-devfreq.o governor_nop.o
+endif
+
+obj-$(CONFIG_DVFS_EXYNOS_KUNIT_TEST) += dvfs_exynos_test.o
+dvfs_exynos_test-y += test/exynos-devfreq-test.o
+
+obj-$(CONFIG_EXYNOS_LEALT_DVFS) += lealt-mon.o
+obj-$(CONFIG_EXYNOS_LEALT_DVFS) += lealt-gov.o

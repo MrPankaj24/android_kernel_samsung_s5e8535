@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+obj-$(CONFIG_PWR_SAMSUNG_IFPMIC) += ifpmic_class.o
+
+obj-$(CONFIG_MANAGER_S2M_CHARGER) += s2m_chg_manager.o
+
+obj-$(CONFIG_TOP_S2MF301) += top_s2mf301.o
+top_s2mf301-$(CONFIG_S2MF301A) += s2mf301a_top.o
+top_s2mf301-$(CONFIG_S2MF301B) += s2mf301b_top.o
+ifndef CONFIG_IFPMIC_FOR_ERD
+top_s2mf301-y += s2mf301_top.o
+endif
+
+obj-$(CONFIG_CHARGER_S2MF301) += charger_s2mf301.o
+charger_s2mf301-$(CONFIG_S2MF301A) += s2mf301a_charger.o
+charger_s2mf301-$(CONFIG_S2MF301B) += s2mf301b_charger.o
+ifndef CONFIG_IFPMIC_FOR_ERD
+charger_s2mf301-y += s2mf301_charger.o
+endif
+
+obj-$(CONFIG_FUELGAUGE_S2MF301) += fuelgauge_s2mf301.o
+fuelgauge_s2mf301-$(CONFIG_S2MF301A) += s2mf301a_fuelgauge.o
+fuelgauge_s2mf301-$(CONFIG_S2MF301B) += s2mf301b_fuelgauge.o
+ifndef CONFIG_IFPMIC_FOR_ERD
+fuelgauge_s2mf301-y += s2mf301_fuelgauge.o
+endif
+
+obj-$(CONFIG_PM_S2MF301) += pmeter_s2mf301.o
+pmeter_s2mf301-$(CONFIG_S2MF301A) += s2mf301a_pmeter.o
+pmeter_s2mf301-$(CONFIG_S2MF301B) += s2mf301b_pmeter.o
+ifndef CONFIG_IFPMIC_FOR_ERD
+pmeter_s2mf301-y += s2mf301_pmeter.o
+endif
+
+obj-$(CONFIG_CHARGER_S2MU106) += s2mu106_charger.o
+
+obj-$(CONFIG_FUELGAUGE_S2MU106) += s2mu106_fuelgauge.o
+
+obj-$(CONFIG_PM_S2MU106) += s2mu106_pmeter.o
+
+obj-$(CONFIG_CHARGER_S2MC501) += s2mc501_dc_module.o
+s2mc501_dc_module-y += \
+	s2mc501_direct_charger.o \
+	s2mc501_pmeter.o
+
+obj-$(CONFIG_SWITCHING_S2ASL01) += s2asl01_switching.o

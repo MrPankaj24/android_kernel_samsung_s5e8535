@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/cpif
+ccflags-y += -I$(srctree)/drivers/misc/samsung/slsi_core
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+
+obj-$(CONFIG_SCSC_BT) += scsc_bt.o
+scsc_bt-y += \
+	scsc_bt_module.o \
+	scsc_shm.o \
+	scsc_avdtp_detect.o
+scsc_bt-$(CONFIG_SCSC_QOS) += scsc_bt_qos.o
+scsc_bt-$(CONFIG_SCSC_BT_BLUEZ) += scsc_bluez.o
+scsc_bt-$(CONFIG_SCSC_ANT) += scsc_ant.o
+scsc_bt-$(CONFIG_SCSC_BT_USE_HCI_DEV) += scsc_hci.o
+scsc_bt-$(CONFIG_SCSC_WPAN_DCTAS) += scsc_dctas.o
+
+obj-$(CONFIG_SCSC_BT_KUNIT_TEST) += kunit/

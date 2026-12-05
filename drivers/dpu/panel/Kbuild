@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/drivers/dpu
+ccflags-y += -I$(srctree)/drivers/dpu/cal_common
+ccflags-y += -I$(srctree)/drivers/dpu/mcd_cal
+ccflags-y += -I$(srctree)/drivers/dpu/displayport
+ccflags-y += -I$(srctree)/drivers/dpu/include
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+ccflags-y += -I$(srctree)/drivers/iommu/samsung
+ccflags-y += -I$(srctree)/drivers/usb/dwc3
+ccflags-y += -I$(srctree)/drivers/usb/dwc3/storage
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/exynos-hdcp
+ccflags-y += -I$(srctree)/sound/usb
+
+obj-$(CONFIG_DRM_PANEL_SAMSUNG_COMMON) += exynos_drmdpu_panel.o
+exynos_drmdpu_panel-y += \
+	panel-samsung-command-ctrl.o \
+	panel-samsung-drv.o

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos drivers (converted from BUILD.bazel)
+ccflags-y += -I$(src)
+ccflags-y += -I$(srctree)/drivers/usb/dwc3/storage
+ccflags-y += -I$(srctree)/drivers/phy/samsung/usb
+ccflags-y += -I$(srctree)/sound/usb
+ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/debug
+ccflags-y += -I$(srctree)/drivers/pinctrl/samsung
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/abox
+ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/vts
+
+obj-$(CONFIG_USB_DWC3_EXYNOS_MODULE) += dwc3-exynos-usb.o
+dwc3-exynos-usb-y += \
+	dwc3-exynos.o \
+	dwc3-exynos-otg.o \
+	dwc3-exynos-port.o \
+	dwc3_kret_ops.o
+dwc3-exynos-usb-$(CONFIG_USB_EXYNOS_TPMON_MODULE) += exynos_usb_tpmon.o
+obj-$(CONFIG_SEC_USB_CB) += sec_usb_callback.o
+sec_usb_callback-y += sec_usb_cb.o
+obj-$(CONFIG_EXYNOS_USB_KUNIT_TEST) += test/
