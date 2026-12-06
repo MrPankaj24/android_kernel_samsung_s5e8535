@@ -144,10 +144,10 @@ endif
 ccflags-y += \
     -I$(srctree)/include/linux \
     -I$(srctree)/drivers/staging/android \
-    -I$(src) \
-    -I$(src)/../$(MALI_PLATFORM_DIR) \
-    -I$(src)/../../../base \
-    -I$(src)/../../../../include
+    -I$(srctree)/drivers/gpu/arm/v_r54p1 \
+    -I$(srctree)/drivers/gpu/arm/v_r54p1/../$(MALI_PLATFORM_DIR) \
+    -I$(srctree)/drivers/gpu/base \
+    -I$(srctree)/include
 
 subdir-ccflags-y += $(ccflags-y)
 
@@ -225,29 +225,29 @@ endif
 
 
 INCLUDE_SUBDIR = \
-    $(src)/context/Kbuild \
-    $(src)/debug/Kbuild \
-    $(src)/device/Kbuild \
-    $(src)/backend/gpu/Kbuild \
-    $(src)/mmu/Kbuild \
-    $(src)/tl/Kbuild \
-    $(src)/hwcnt/Kbuild \
-    $(src)/gpu/Kbuild \
-    $(src)/hw_access/Kbuild \
-    $(src)/thirdparty/Kbuild \
-    $(src)/../$(MALI_PLATFORM_DIR)/Kbuild
+    $(srctree)/drivers/gpu/arm/v_r54p1/context/Kbuild \
+    $(srctree)/drivers/gpu/arm/v_r54p1/debug/Kbuild \
+    $(srctree)/drivers/gpu/arm/v_r54p1/device/Kbuild \
+    $(srctree)/drivers/gpu/arm/v_r54p1/backend/gpu/Kbuild \
+    $(srctree)/drivers/gpu/arm/v_r54p1/mmu/Kbuild \
+    $(srctree)/drivers/gpu/arm/v_r54p1/tl/Kbuild \
+    $(srctree)/drivers/gpu/arm/v_r54p1/hwcnt/Kbuild \
+    $(srctree)/drivers/gpu/arm/v_r54p1/gpu/Kbuild \
+    $(srctree)/drivers/gpu/arm/v_r54p1/hw_access/Kbuild \
+    $(srctree)/drivers/gpu/arm/v_r54p1/thirdparty/Kbuild \
+    $(srctree)/drivers/gpu/arm/exynos/Kbuild
 
 ifeq ($(CONFIG_MALI_CSF_SUPPORT),y)
-    INCLUDE_SUBDIR += $(src)/csf/Kbuild
+    INCLUDE_SUBDIR += $(srctree)/drivers/gpu/arm/v_r54p1/csf/Kbuild
 endif
 
 ifeq ($(CONFIG_MALI_ARBITER_SUPPORT),y)
-    INCLUDE_SUBDIR += $(src)/arbiter/Kbuild
+    INCLUDE_SUBDIR += $(srctree)/drivers/gpu/arm/v_r54p1/arbiter/Kbuild
 endif
 
 ifeq ($(CONFIG_MALI_DEVFREQ),y)
     ifeq ($(CONFIG_DEVFREQ_THERMAL),y)
-        INCLUDE_SUBDIR += $(src)/ipa/Kbuild
+        INCLUDE_SUBDIR += $(srctree)/drivers/gpu/arm/v_r54p1/ipa/Kbuild
     endif
 endif
 
