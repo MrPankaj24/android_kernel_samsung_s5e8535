@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: GPL-2.0
+# SAMSUNG PMIC
+
+config REGULATOR_SAMSUNG_PMIC
+	tristate "Samsung PMIC regulator"
+	depends on I2C
+	help
+	 This driver supports a Samsung PMIC regulator.
+
+config DRV_SAMSUNG_PMIC
+	tristate "Samsung PMIC common and sysfs system"
+	depends on MFD_S2P
+	help
+	 This driver supports a Samsung PMIC sysfs amd common.
+
+config REGULATOR_S2P
+	tristate "Samsung regulator driver for S2P"
+	depends on MFD_S2P
+	help
+	 This driver supports a Samsung PMIC common.
+
+config REGULATOR_MAIN_PMIC
+	tristate "Samsung regulator driver for main pmic"
+	depends on MFD_MAIN_PMIC
+	help
+	  This driver supports a Samsung main PMIC voltage output regulator
+	  via SPMI bus. Main PMIC is comprised of high efficient Buck converters
+	  including Dual-Phase Buck converter, Buck-Boost converter, various LDOs.
+
+config REGULATOR_SUB_PMIC
+	tristate "Samsung regulator driver for sub pmic"
+	depends on MFD_SUB_PMIC
+	help
+	  This driver supports a Samsung sub PMIC voltage output regulator
+	  via SPMI bus. Sub PMIC is comprised of high efficient Buck converters
+	  including Dual-Phase Buck converter, Buck-Boost converter, various LDOs.
+
+config REGULATOR_EXTRA_PMIC
+	tristate "Samsung regulator driver for extra pmic"
+	depends on MFD_EXTRA_PMIC
+	help
+	  This driver supports a Samsung extra PMIC voltage output regulator
+	  via SPMI bus. Extra PMIC is comprised of high efficient Buck converters
+	  including Dual-Phase Buck converter, Buck-Boost converter, various LDOs.
+
+config REGULATOR_RF_PMIC
+	tristate "Samsung regulator driver for rf pmic"
+	depends on MFD_RF_PMIC
+	help
+	  This driver supports a Samsung rf PMIC voltage output regulator
+	  via SPMI bus. Rf PMIC is comprised of high efficient Buck converters
+	  including Dual-Phase Buck converter, Buck-Boost converter, various LDOs.
+
+config REGULATOR_S2MPB02
+	tristate "Samsung regulator driver for s2mpb02"
+	depends on MFD_S2MPB02
+	help
+	  This driver controls a Samsung S2MPB02 regulator
+	  via I2C bus.
+
+config REGULATOR_S2MPB03
+	tristate "Samsung regulator driver for s2mpb03"
+	depends on I2C
+	help
+	  This driver controls a Samsung S2MPB03 regulator
+	  via I2C bus.
+
+config REGULATOR_S2MPB06
+	tristate "Samsung regulator driver for s2mpb06"
+	depends on MFD_S2MPB06
+	help
+	  This driver controls a Samsung S2MPB06 regulator
+	  via I2C bus.
+
+config REGULATOR_S2DOS05
+	tristate "Samsung regulator driver for s2dos05"
+	depends on I2C
+	help
+	  This driver controls a Samsung S2DOS05 regulator
+	  via I2C bus.
+
+config REGULATOR_S2DOS07
+	tristate "Samsung regulator driver for s2dos07"
+	depends on I2C
+	help
+	  This driver controls a Samsung S2DOS07 regulator
+	  via I2C bus.

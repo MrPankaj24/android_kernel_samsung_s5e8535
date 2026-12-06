@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Input core configuration
+#
+
+config KEYBOARD_S2P
+        tristate "Samsung Electronics Key Controller for S.LSI Power Product"
+	depends on I2C
+
+config KEYBOARD_MAIN_PMIC
+	tristate "Samsung Electronics Powerkey/Vol-down Controller for main PMIC"
+	depends on I2C
+	depends on MFD_MAIN_PMIC

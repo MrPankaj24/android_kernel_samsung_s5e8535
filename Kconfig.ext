@@ -1,3 +1,291 @@
 # SPDX-License-Identifier: GPL-2.0
-# This file is intentionally empty. It's used as a placeholder for when
-# KCONFIG_EXT_PREFIX isn't defined.
+
+menu  "Exynos SOC require Modules"
+
+config VENDOR_NR_CPUS
+	int "Maximum number of CPUs (2-4096) governed by vendor"
+	range 2 4096
+	default "10"
+
+config SOC_S5E9945
+	bool "Samsung S5E9945"
+	select ARCH_EXYNOS
+	help
+	  Support Samsung SOC S5E9945.
+
+config SOC_S5E9955
+	bool "Samsung S5E9955"
+	select ARCH_EXYNOS
+	help
+	  Support Samsung SOC S5E9955.
+
+config SOC_S5E8855
+	bool "Samsung S5E8855"
+	select ARCH_EXYNOS
+	help
+	  Support Samsung SOC S5E8855.
+
+config SOC_S5E9965
+	bool "Samsung S5E9965"
+	select ARCH_EXYNOS
+	help
+	  Support Samsung SOC S5E9965.
+
+config SOC_S5E8865
+	bool "Samsung S5E8865"
+	select ARCH_EXYNOS
+	help
+	  Support Samsung SOC S5E8865.
+
+config SOC_S5E8535
+	bool "Samsung S5E8535"
+	select ARCH_EXYNOS
+	help
+	  Support Samsung SOC S5E8535
+
+config SOC_S5E8365
+	bool "Samsung S5E8365"
+	select ARCH_EXYNOS
+	help
+	  Support Samsung SOC S5E8365
+
+config EXYNOS_EMULATOR
+	bool "Samsung Exynos Emulator"
+	select ARCH_EXYNOS
+	help
+	  Support Samsung Exynos Emulator that has Virtual I/O only.
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/clocksources/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/tty/serial/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/i2c/busses/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/spi/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/i3c/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/clk/samsung/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/custos/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/psp/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/exynos-hdcp/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/power/reset/exynos/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/pinctrl/samsung/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/iommu/samsung/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/dma-buf/heaps/samsung/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/ufs/host/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/crypto/fmp/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/mmc/host/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/pwm/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/watchdog/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/bts/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/mifgov/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/sci/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/scidbg/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/dma/samsung/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/devfreq/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/thermal/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/dpu/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/mfd/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/regulator/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/rtc/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/input/keyboard/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/iio/adc/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/pinctrl/Kconfig.ext"
+
+#source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/mfd/samsung/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/power/supply/samsung/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/Kconfig.ext"
+
+#source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/usb/typec/samsung/Kconfig.ext"
+
+#source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/usb/notify_lsi/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/debug/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/phy/samsung/mipi/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/usb/dwc3/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/phy/samsung/usb/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)sound/usb/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/usb/gadget/function/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)sound/usb/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/cpufreq/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/vision/coresight/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/vision/stm/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/vision/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/exynos-el2/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/staging/nanohub/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/contexthub/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/smfc/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/mfc/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/apv/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/scaler/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/cpif/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/gnssif/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/pci/controller/dwc/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)sound/soc/samsung/exynos/Kconfig.ext"
+
+#source "$(KCONFIG_EXT_COMMON_PREFIX)sound/soc/codecs/cs35l43/Kconfig.ext"
+
+#source "$(KCONFIG_EXT_COMMON_PREFIX)sound/soc/codecs/tfa986x/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/tsmux/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/repeater/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/scsi/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/irqchip/exynos/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/block/zram/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/nfc/samsung/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/chip-id/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/pmu-if/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/cal-if/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/esca/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/esca/plugins/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/pm_qos/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/exynos-wow/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/ect_parser/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/cpuhp/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/exynos-el2/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/bcmdbg/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/security/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/exynos-pd/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/cpupm/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/dm/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/exynos-pm/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/mpam/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)kernel/sched/ems/Kconfig.ext"
+
+#source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/muic/Kconfig.ext"
+
+#source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/ifconn/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/hardening/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/slsi_bt/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/scsc_bt/Kconfig.ext"
+
+#source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/usb/typec/samsung/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/ufcc/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/xperf/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/mcinfo/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/thermal/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/afm/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/ecu/Kconfig.ext"
+
+if SOC_S5E9955 || SOC_S5E9965
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/net/wireless/pcie_scsc/Kconfig.ext"
+endif
+if SOC_S5E8855 || SOC_S5E8865
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/net/wireless/scsc/Kconfig.ext"
+endif
+if SOC_S5E8365
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/net/wireless/hm_scsc/Kconfig.ext"
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/hm_scsc_bt/Kconfig.ext"
+endif
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)kernel/sched/Kconfig.ext"
+
+source "$(KCONFIG_EXT_MODULES_PREFIX)camera/camera/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/cpu-phyid/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/gnss_spi/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/hts/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/usi/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/nfc/samsung/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/profiler/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/boottime/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/soc/samsung/exynos/exynos-ntc/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/gpu/arm/Kconfig.ext"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)mm/sec_mm/Kconfig.ext"
+
+endmenu

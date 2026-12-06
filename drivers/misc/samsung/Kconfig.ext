@@ -1,0 +1,19 @@
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/gpio_debug/Kconfig.ext"
+if SOC_S5E9955 || SOC_S5E9965
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/slsi_core/pcie_scsc/Kconfig.ext"
+endif
+if SOC_S5E8855 || SOC_S5E8865
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/slsi_core/scsc/Kconfig.ext"
+endif
+if SOC_S5E8365
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/slsi_core/hm_scsc/Kconfig.ext"
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/hm_scsc_bt/Kconfig.ext"
+endif
+if SOC_S5E9955 || SOC_S5E9965
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/slsi_bt/Kconfig.ext"
+endif
+if SOC_S5E8855 || SOC_S5E8865
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/scsc_bt/Kconfig.ext"
+endif
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/kic/Kconfig.ext"
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/misc/samsung/hardening/Kconfig.ext"

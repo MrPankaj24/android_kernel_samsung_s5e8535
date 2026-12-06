@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# SAMSUNG PINCTRL infrastructure and pmic drivers
+#
+
+config PINCTRL_S2P
+	tristate "Samsung PMIC pin controller driver for S.LSI Power Product"
+	help
+	 This is the pinctrl, pinmux, pinconf and gpiolib common driver for the
+	 Samsung GPIO found in the Samsung PMIC's chips, which are using
+	 SPMI for communication with SoC.
+
+config PINCTRL_MAIN_PMIC
+	tristate "Samsung PMIC pin controller driver for main PMIC"
+	help
+	 This is the pinctrl, pinmux, pinconf and gpiolib driver for the
+	 Samsung GPIO found in the Samsung PMIC's chips, which are using
+	 SPMI for communication with SoC.
+
+config PINCTRL_SUB_PMIC
+	tristate "Samsung PMIC pin controller driver for sub PMIC"
+	help
+	 This is the pinctrl, pinmux, pinconf and gpiolib driver for the
+	 Samsung GPIO found in the Samsung PMIC's chips, which are using
+	 SPMI for communication with SoC.
+
+config PINCTRL_EXTRA_PMIC
+	tristate "Samsung PMIC pin controller driver for extra PMIC"
+	help
+	 This is the pinctrl, pinmux, pinconf and gpiolib driver for the
+	 Samsung GPIO found in the Samsung PMIC's chips, which are using
+	 SPMI for communication with SoC.
