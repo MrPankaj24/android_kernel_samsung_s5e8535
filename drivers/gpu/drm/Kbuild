@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos USDM panel stack
+obj-$(CONFIG_USDM_PANEL) += samsung/panel/
