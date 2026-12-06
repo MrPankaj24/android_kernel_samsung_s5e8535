@@ -21,8 +21,6 @@ ifeq ($(CONFIG_PABLO_ICPU),y)
 obj-m += pablo-icpu.o
 endif
 
-FULL_CAM_PATH=$(srctree)/$(src)/..
-
-subdir-ccflags-$(CONFIG_PABLO_ICPU) := -I$(FULL_CAM_PATH)/icpu
-subdir-ccflags-$(CONFIG_PABLO_ICPU) += -I$(FULL_CAM_PATH)/icpu/hardware
-subdir-ccflags-$(CONFIG_PABLO_ICPU) += -I$(FULL_CAM_PATH)/icpu/mem
+subdir-ccflags-$(CONFIG_PABLO_ICPU) := -I$(srctree)/drivers/camera/camera/icpu
+subdir-ccflags-$(CONFIG_PABLO_ICPU) += -I$(srctree)/drivers/camera/camera/icpu/hardware
+subdir-ccflags-$(CONFIG_PABLO_ICPU) += -I$(srctree)/drivers/camera/camera/icpu/mem

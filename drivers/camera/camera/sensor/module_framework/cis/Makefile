@@ -88,8 +88,8 @@ obj-$(CONFIG_CAMERA_CIS_JN3_OBJ) += is-cis-jn3.o
 obj-$(CONFIG_CAMERA_CIS_ZEBU_OBJ) += is-cis-csm.o
 obj-$(CONFIG_CAMERA_CIS_CSIT_OBJ) += is-cis-csit.o
 
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera/include
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera/vendor
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera/sensor/module_framework
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera/sensor/
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera/include
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera/vendor
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera/sensor/module_framework
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera/sensor/

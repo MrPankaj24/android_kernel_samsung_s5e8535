@@ -435,20 +435,19 @@ pablo-kunit-test-$(CONFIG_CAMERA_PP_VPS_V1_0_0_OBJ) +=	post/vps/pablo-vps-core-k
 							post/vps/lib/pablo-vps-lib-kunit-test.o \
 
 
-FULL_CAM_PATH=$(srctree)/$(src)/../..
 # subdir-ccflags
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/testing/kunit
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/testing/kunit/include
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/include
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/post
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/sensor/module_framework/cis
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/testing/include
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/debug
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/testing/kunit
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/testing/kunit/include
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/include
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/post
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/sensor/module_framework/cis
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/testing/include
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/debug
 ifeq ($(CONFIG_VIDEO_EXYNOS_CAMERA_POSTPROCESS_VPS),m)
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/post/vps
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/post/vps/include
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/post/vps/hardware/sfr
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/post/vps/hardware/api
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/post/vps/mailbox
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/post/vps/lib
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/post/vps
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/post/vps/include
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/post/vps/hardware/sfr
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/post/vps/hardware/api
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/post/vps/mailbox
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/post/vps/lib
 endif

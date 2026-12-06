@@ -19,9 +19,9 @@ obj-$(CONFIG_CAMERA_ACT_SEM1215S_OBJ) += is-actuator-sem1215s.o
 obj-$(CONFIG_CAMERA_ACT_DW9800_OBJ) += is-actuator-dw9800.o
 obj-$(CONFIG_CAMERA_ACT_GT9778_OBJ) += is-actuator-gt9778.o
 
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera/include
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera/vendor
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera/hardware/api
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera/sensor
-EXTRA_CFLAGS += -I$(srctree)/drivers/media/platform/exynos/camera/sensor/module_framework
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera/include
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera/vendor
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera/hardware/api
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera/sensor
+EXTRA_CFLAGS += -I$(srctree)/drivers/camera/camera/sensor/module_framework

@@ -126,6 +126,5 @@ pablo-self-tests-objs += sensor/cis/punit-test-cis-result.o
 
 obj-$(CONFIG_PABLO_UNIT_TEST) += pablo-self-tests.o
 
-FULL_CAM_PATH=$(srctree)/$(src)/../..
 # subdir-ccflags
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/testing/self/include
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/testing/self/include

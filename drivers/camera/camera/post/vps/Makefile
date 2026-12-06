@@ -5,17 +5,15 @@
 # Licensed under GPLv2
 #
 
-FULL_CAM_PATH=$(srctree)/$(src)/../..
+$(info test Makefile $(srctree)/drivers/camera/camera)
 
-$(info test Makefile $(FULL_CAM_PATH))
-
-ccflags-y += -I$(FULL_CAM_PATH)/post/vps
-ccflags-y += -I$(FULL_CAM_PATH)/post/vps/include
-ccflags-y += -I$(FULL_CAM_PATH)/post/vps/hardware/sfr
-ccflags-y += -I$(FULL_CAM_PATH)/post/vps/hardware/api
-ccflags-y += -I$(FULL_CAM_PATH)/post/vps/mailbox
-ccflags-y += -I$(FULL_CAM_PATH)/post/vps/lib
-ccflags-y += -I$(FULL_CAM_PATH)/post/vps/stm
+ccflags-y += -I$(srctree)/drivers/camera/camera/post/vps
+ccflags-y += -I$(srctree)/drivers/camera/camera/post/vps/include
+ccflags-y += -I$(srctree)/drivers/camera/camera/post/vps/hardware/sfr
+ccflags-y += -I$(srctree)/drivers/camera/camera/post/vps/hardware/api
+ccflags-y += -I$(srctree)/drivers/camera/camera/post/vps/mailbox
+ccflags-y += -I$(srctree)/drivers/camera/camera/post/vps/lib
+ccflags-y += -I$(srctree)/drivers/camera/camera/post/vps/stm
 
 ccflags-y += -DVPS_BUILD_TIME="\"$(shell date)\""
 

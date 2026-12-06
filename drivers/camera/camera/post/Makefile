@@ -6,6 +6,4 @@ obj-$(CONFIG_VIDEO_EXYNOS_CAMERA_POSTPROCESS_LME)	+= lme/
 obj-$(CONFIG_VIDEO_EXYNOS_CAMERA_POSTPROCESS_DOF)	+= dof/
 obj-$(CONFIG_VIDEO_EXYNOS_CAMERA_POSTPROCESS_VPS)	+= vps/
 
-FULL_CAM_PATH=$(srctree)/$(src)/..
-
-subdir-ccflags-y += -I$(FULL_CAM_PATH)/camera/lib
+subdir-ccflags-y += -I$(srctree)/drivers/camera/camera/lib
