@@ -17,3 +17,4 @@ obj-$(CONFIG_VIDEO_EXYNOS_SMFC)		+= smfc/
 obj-$(CONFIG_VIDEO_EXYNOS_TSMUX)	+= tsmux/
 obj-$(CONFIG_VISION_SUPPORT)		+= vision/
 obj-$(CONFIG_ARCH_EXYNOS)		+= misc/samsung/
+obj-$(CONFIG_SEC_PANEL_NOTIFIER_V2)	+= sec_panel_notifier_v2/

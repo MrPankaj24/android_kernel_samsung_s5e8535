@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos input / touch drivers
+obj-y				+= sec_input/
+obj-$(CONFIG_SEC_INPUT_BOOSTER)	+= input_boost/
