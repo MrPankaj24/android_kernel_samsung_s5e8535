@@ -12,8 +12,11 @@ ccflags-y += -I$(srctree)/drivers/usb/dwc3
 ccflags-y += -I$(srctree)/drivers/usb/dwc3/storage
 ccflags-y += -I$(srctree)/drivers/soc/samsung/exynos/exynos-hdcp
 ccflags-y += -I$(srctree)/sound/usb
+ccflags-y += -I$(srctree)/drivers/gpu/drm/samsung/panel
 
 obj-$(CONFIG_DRM_PANEL_SAMSUNG_COMMON) += exynos_drmdpu_panel.o
 exynos_drmdpu_panel-y += \
 	panel-samsung-command-ctrl.o \
 	panel-samsung-drv.o
+
+obj-$(CONFIG_DRM_PANEL_MCD_COMMON) += mcd-panel-samsung-drv.o mcd-panel-samsung-helper.o

@@ -67,3 +67,9 @@ config DRM_BRIGHTNESS_TI_LP8551
 	  This driver supports TI LP8551 backlight unit on samsung SoC. It supports
 	  to turn on and off the TIANMA ILI7807S panel and it can also supports
 	  panel specific features.
+
+config DRM_PANEL_MCD_COMMON
+	tristate "Samsung MCD Common panel"
+	depends on OF
+	depends on DRM_MIPI_DSI
+	select VIDEOMODE_HELPERS

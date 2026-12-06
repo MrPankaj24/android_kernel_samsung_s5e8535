@@ -288,4 +288,22 @@ source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/gpu/arm/Kconfig"
 
 source "$(KCONFIG_EXT_COMMON_PREFIX)mm/sec_mm/Kconfig"
 
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/sec_panel_notifier_v2/Kconfig"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/input/input_boost/Kconfig"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/input/sec_input/Kconfig"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/input/touchscreen/novatek/nt36523_spi/Kconfig"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/input/touchscreen/focaltech/ft8720/Kconfig"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/input/touchscreen/ovt/td4150_spi/Kconfig"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/input/touchscreen/ilitek/ili9881x/Kconfig"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/gpu/drm/samsung/panel/Kconfig"
+
+source "$(KCONFIG_EXT_COMMON_PREFIX)drivers/gpu/drm/samsung/panel/tft_common/Kconfig"
+
 endmenu

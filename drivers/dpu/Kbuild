@@ -16,6 +16,7 @@ ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/abox
 ccflags-y += -I$(srctree)/sound/soc/samsung/exynos/vts
 ccflags-y += -I$(srctree)/drivers/pinctrl/samsung
 ccflags-y += -I$(srctree)/drivers/phy/samsung/usb
+ccflags-y += -I$(srctree)/drivers/gpu/drm/samsung/panel
 
 obj-$(CONFIG_DRM_SAMSUNG_DPU) += exynos_drmdpu.o
 exynos_drmdpu-y += \
@@ -109,4 +110,5 @@ exynos_drmdpu-$(CONFIG_DRM_MCD_COMMON) += \
 	mcd_cal/mcd_drm_helper.o
 
 obj-$(CONFIG_DRM_PANEL_SAMSUNG_COMMON) += panel/
+obj-$(CONFIG_DRM_PANEL_MCD_COMMON) += panel/
 obj-$(CONFIG_DPU_EXYNOS_KUNIT_TEST) += tests/
