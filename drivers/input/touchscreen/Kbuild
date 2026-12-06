@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include $(src)/Makefile
+
+# Samsung Exynos touchscreen drivers
+obj-$(CONFIG_TOUCHSCREEN_NOVATEK_NT36523_SPI)	+= novatek/nt36523_spi/
+obj-$(CONFIG_TOUCHSCREEN_FTS_FT8720)		+= focaltech/ft8720/
+obj-$(CONFIG_TOUCHSCREEN_OVT_TD4150_SPI)	+= ovt/td4150_spi/
+obj-$(CONFIG_TOUCHSCREEN_ILITEK_ILI9881X_SPI)	+= ilitek/ili9881x/
