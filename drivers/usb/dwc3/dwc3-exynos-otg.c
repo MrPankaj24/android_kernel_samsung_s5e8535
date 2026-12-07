@@ -17,7 +17,7 @@
 #include <linux/usb/typec.h>
 #endif
 
-#include <drivers/usb/dwc3/core.h>	// build error - #incldue "core.h"
+#include "core.h"
 #include "core-exynos.h"
 #include "exynos-otg.h"
 #include "io.h"

@@ -14,7 +14,7 @@
 #include <linux/workqueue.h>
 #include <linux/suspend.h>
 
-#include <drivers/usb/dwc3/core.h>     // build error - #incldue "core.h"
+#include "core.h"
 #include "core-exynos.h"
 #include "exynos-otg.h"
 #include "io.h"
