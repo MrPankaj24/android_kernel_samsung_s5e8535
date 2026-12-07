@@ -193,6 +193,7 @@ struct exynos_videomode {
 	u32 dsc_count;
 	u32 dsc_slice_count;
 	u32 dsc_slice_height;
+	u32 min_frequency;
 };
 
 struct exynos_mipi_dsi_msg {
