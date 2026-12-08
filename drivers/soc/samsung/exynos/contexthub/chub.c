@@ -96,6 +96,7 @@ static int contexthub_suspend(struct device *dev)
 	return ret;
 }
 
+#if IS_ENABLED(CONFIG_SHUB)
 static int contexthub_prepare(struct device *dev)
 {
 	struct nanohub_ipc_data *ipc = dev_get_drvdata(dev);
@@ -111,6 +112,7 @@ static int contexthub_prepare(struct device *dev)
 
 	return 0;
 }
+#endif
 
 static int contexthub_suspend_noirq(struct device *dev)
 {
