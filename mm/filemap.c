@@ -3464,12 +3464,14 @@ vm_fault_t filemap_map_pages(struct vm_fault *vmf,
 #ifdef CONFIG_PAGE_BOOST_RECORDING
 	pgoff_t head_pgoff = 0;
 #endif
+	pgoff_t orig_start_pgoff = start_pgoff;
 
 	/* filemap_map_pages() is called within an rcu read lock already. */
 	head = first_map_page(mapping, &xas, end_pgoff);
 	if (!head)
 		return ret;
 	first_pgoff = xas.xa_index;
+	orig_start_pgoff = xas.xa_index;
 
 #ifdef CONFIG_PAGE_BOOST_RECORDING
 	head_pgoff = xas.xa_index;
@@ -3527,6 +3529,7 @@ unlock:
 	if (ret == VM_FAULT_NOPAGE)
 		record_io_info(file, head_pgoff, last_pgoff - head_pgoff + 1);
 #endif
+	trace_android_vh_filemap_map_pages_range(file, orig_start_pgoff, last_pgoff, ret);
 	return ret;
 }
 EXPORT_SYMBOL(filemap_map_pages);
